@@ -1,3 +1,42 @@
+// Shared by every full page, including pages without the legacy analytics bundle.
+(function initContactMeasurement() {
+  if (window.__hsContactMeasurement) return;
+  window.__hsContactMeasurement = true;
+
+  const id = 'G-SXWZ2Z96S9';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  // Preserve existing page-level configuration (including Google Ads).
+  if (!window.dataLayer.some(entry => entry && entry[0] === 'config' && entry[1] === id)) {
+    if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.appendChild(tag);
+      window.gtag('js', new Date());
+    }
+    window.gtag('config', id);
+  }
+
+  // Capture clicks on injected navigation and mobile buttons without delaying navigation.
+  // Jobber owns generate_lead on successful submission inside its cross-origin iframe.
+  document.addEventListener('click', function (event) {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a[href],button[data-quote-link]');
+    if (!link) return;
+    let name;
+    if (link.protocol === 'tel:') name = 'click_to_call';
+    else if (link.protocol === 'sms:') name = 'click_to_text';
+    else if (link.matches('button[data-quote-link]') ||
+      (link.origin === location.origin && /^\/get-a-quote\/?$/.test(link.pathname))) {
+      name = 'request_quote_click';
+    }
+    if (!name) return;
+    // Never include SMS bodies, phone numbers or form fields.
+    window.gtag('event', name, { send_to: id, page_path: location.pathname });
+  }, { capture: true, passive: true });
+})();
+
 /* include.js
    Static HTML includes loader (idempotent).
 */
