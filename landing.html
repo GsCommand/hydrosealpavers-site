@@ -707,7 +707,7 @@ document.addEventListener("DOMContentLoaded", function(){
   const geo = params.get("geo");
   if (geo === "jacksonville") {
     document.body.classList.add("lp-jax");
-    document.querySelectorAll(".lp-cta-group").forEach(function(group) {
+    document.querySelectorAll(".lp-hero .lp-cta-group").forEach(function(group) {
       const quote = document.createElement("a");
       quote.className = "lp-btn-call lp-btn-quote";
       quote.href = "/get-a-quote";
