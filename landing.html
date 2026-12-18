@@ -148,6 +148,11 @@
     text-align: center;
     font-weight: 700;
   }
+  .lp-jax .lp-cta-group { flex-wrap:wrap; }
+  .lp-jax .lp-btn-call { padding:14px 18px; font-size:18px; }
+  .lp-jax .lp-btn-primary { background:#087349; }
+  .lp-jax .lp-btn-secondary { background:#075786; }
+  .lp-jax .lp-btn-quote { background:white; color:#103955; border:2px solid #103955; }
   .lp-cta-group {
     display: flex;
     flex-direction: column;
@@ -668,7 +673,7 @@ document.addEventListener("DOMContentLoaded", function(){
       name: "Jacksonville",
       areaLine: "Jacksonville · Mandarin · Southside",
       heroTitle: "Paver Sealing In Jacksonville",
-      heroSub: "Text Photos Of Your Driveway, Patio, Or Pool Deck For Fast Jacksonville Pricing. From $1.50/Sq Ft.",
+      heroSub: "Jacksonville paver sealing starts at $1.50 per sq ft. Text photos of your driveway, patio or pool deck for an estimate, or request an on-site visit.",
       pricingTitle: "Jacksonville Paver Sealing Pricing",
       bottomTitle: "Ready To Lock In Your Jacksonville Paver Sealing Project?"
     },
@@ -700,6 +705,21 @@ document.addEventListener("DOMContentLoaded", function(){
 
   const params = new URLSearchParams(window.location.search);
   const geo = params.get("geo");
+  if (geo === "jacksonville") {
+    document.body.classList.add("lp-jax");
+    document.querySelectorAll(".lp-cta-group").forEach(function(group) {
+      const quote = document.createElement("a");
+      quote.className = "lp-btn-call lp-btn-quote";
+      quote.href = "/get-a-quote";
+      quote.textContent = "Get a Quote";
+      group.appendChild(quote);
+    });
+    document.querySelectorAll(".lp-trust-item").forEach(function(item) {
+      if (item.textContent.trim() === "HOA Approved") item.textContent = "Upfront Pricing";
+    });
+    const pricing = document.querySelector("#geo-pricing-title + .lp-section-sub");
+    if (pricing) pricing.textContent = "Is your old sealer peeling or turning cloudy? Text us a close-up and a photo of the whole area. We’ll check whether it needs stripping before resealing and quote that work separately.";
+  }
   const geoCopy = GEO_MAP[geo] || GEO_MAP.default;
   const updates = {
     "geo-area-line": geoCopy.areaLine,
