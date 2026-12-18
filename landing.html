@@ -464,6 +464,35 @@
     .lp-cta-group { flex-direction: row; justify-content: center; }
     .lp-btn-call { width: auto; }
   }
+
+.lp-jax .lp-pricing-gallery{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:clamp(5px,1vw,14px)}
+.lp-jax .lp-pricing-gallery>img{aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.lp-jax .lp-google-review-card{grid-column:1/-1;margin:14px auto 0}
+.lp-jax .lp-pricing-section>.lp-section{max-width:1060px}
+.lp-jax .lp-recent-jobs-title{margin:0 auto 20px}
+.jx-proof{max-width:1140px;margin:auto;padding:38px 16px 12px;text-align:center;color:#0b2d4a}
+.jx-proof small{display:block;color:#096794;font-size:12px;letter-spacing:.15em;font-weight:800;margin-bottom:8px}
+.jx-proof h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.03em;line-height:1.1;margin:0 0 20px}
+.jx-pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,445px),1fr));gap:22px}
+.jx-pair{padding:8px;background:white;border:1px solid #d4e4ec;border-radius:17px;box-shadow:0 6px 18px #1235500d;display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:0}
+.jx-pair[hidden],.jx-proof[hidden]{display:none}
+.jx-pair h3{grid-column:1/-1;font-size:17px;margin:6px 0 10px;text-align:left;padding-left:6px}
+.jx-shot{position:relative;display:grid;place-items:center;aspect-ratio:4/5;border-radius:10px;background:#edf4f7;overflow:hidden;color:#104468;font-weight:700;min-width:0}
+.jx-shot:has(input){background:linear-gradient(145deg,#eff6fa,#deedf3);outline:1px dashed #88aaba;outline-offset:-6px}
+.jx-shot:last-child:has(input){background:linear-gradient(145deg,#f0faf7,#dcefe9)}
+.jx-shot:has(img){outline:none}
+.jx-shot span{border:1px solid #c2d8e2;background:white;border-radius:24px;padding:10px 14px;font-size:14px}
+.jx-shot b{position:absolute;top:10px;left:8px;padding:5px 10px;background:#0b2d4a;color:white;font-size:11px;letter-spacing:.09em;text-transform:uppercase;border-radius:5px;z-index:1}
+.jx-shot:last-child b{background:#076545}
+.jx-shot img,.jx-shot input{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jx-shot input{opacity:0;cursor:pointer;z-index:2}
+.jx-shot:focus-within{outline:3px solid #0876aa;outline-offset:-3px}
+.jx-note{max-width:550px;margin:0 auto 22px;line-height:1.55}
+.jx-foot{background:#082b43;color:white;text-align:center;padding:26px 14px;font-size:14px;line-height:1.7}
+.jx-foot img{display:block;width:148px;height:auto;margin:0 auto 14px;background:white;border-radius:8px;padding:6px}
+.jx-foot a{display:inline-block;color:white;padding:8px 10px;text-underline-offset:4px}
+.lp-jax .mobile-callbar-btn{background:#075786}
+.lp-jax .mobile-callbar-btn:first-child{background:#087349!important}
 </style>
 </head>
 <body>
@@ -513,6 +542,11 @@
 
 <div class="lp-hero-sub" id="geo-hero-sub">Text Photos Of Your Driveway, Patio, Or Pool Deck For Fast Local Pricing. From $1.50/Sq Ft.</div>
 
+<section hidden class="jx-proof" aria-labelledby="jx-title" id="transformations">
+  <small>HYDROSEAL PROJECTS</small>
+  <h2 id="jx-title">Before &amp; after sealing</h2>
+  <div class="jx-pairs"></div>
+</section>
 <!-- Transparent Pricing -->
 <div class="lp-pricing-section" style="background:#f8fafb; border-bottom:1px solid rgba(0,0,0,.06);">
   <div class="lp-section">
@@ -767,6 +801,85 @@ document.addEventListener("DOMContentLoaded", function(){
     window.addEventListener('load', function () {
       setTimeout(loadGallery, 2500);
     }, { once: true });
+  }
+})();
+</script>
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  if (params.get('geo') !== 'jacksonville') return;
+  const foot = document.querySelector('footer[data-include]');
+  foot.removeAttribute('data-include');
+  foot.className='jx-foot';
+  foot.innerHTML='<img src="/assets/hero/Hydrosealpaversealing.png" alt="HydroSeal" loading="lazy">Trident Master Certified · 2-Year Workmanship Warranty<br><a href="tel:+19045375000">904-537-5000</a><a href="/privacy-policy">Privacy Policy</a>';
+  const floating=document.createElement('script');
+  floating.src='/assets/js/driveway-floating-quote.js?v=5';
+  document.body.appendChild(floating);
+  document.querySelectorAll('a[onclick^="track"]').forEach(a=>a.removeAttribute('onclick'));
+  document.querySelector('.lp-recent-jobs-title').textContent='Recent work in Northeast Florida';
+  const proof=document.querySelector('.jx-proof');
+  const grid=proof.querySelector('.jx-pairs');
+  const preview=params.get('photos')==='preview';
+  // Populate each slot with matching project photos. Only complete pairs appear in production.
+  const projects=[
+    {title:'',before:'',after:''}, // 01
+    {title:'',before:'',after:''}, // 02
+    {title:'',before:'',after:''}, // 03
+    {title:'',before:'',after:''}, // 04
+    {title:'',before:'',after:''}, // 05
+    {title:'',before:'',after:''}  // 06
+  ];
+  if(preview){
+    const note=document.createElement('p');
+    note.className='jx-note';
+    note.textContent='Photo preview only. Choose two photos of the same project from the same angle. Your choices stay on this device and clear when you refresh. Send the original files separately to publish.';
+    grid.before(note);
+  }
+  projects.forEach(({title,before,after},i)=>{
+    if(!preview && !(before && after)) return;
+    const card=document.createElement('article');
+    card.className='jx-pair';
+    card.hidden=!preview;
+    const h=document.createElement('h3');
+    h.textContent=title||'Project '+String(i+1).padStart(2,'0');
+    card.appendChild(h);
+    grid.appendChild(card);
+    let loaded=0;
+    ['Before','After'].forEach((side,k)=>{
+      const shot=document.createElement('div');
+      shot.className='jx-shot';
+      const tag=document.createElement('b');
+      tag.textContent=side;
+      shot.append(tag);
+      card.append(shot);
+      const img=new Image();
+      img.alt=h.textContent+' — '+side.toLowerCase()+' sealing';
+      img.decoding='async';
+      if(preview){
+        const input=document.createElement('input');
+        input.type='file';
+        input.accept='image/*';
+        input.setAttribute('aria-label',h.textContent+' '+side);
+        const hint=document.createElement('span');
+        hint.textContent='+ Add photo';
+        shot.append(hint,input);
+        input.onchange=()=>{
+          if(!input.files.length)return;
+          const next=new Image();
+          const url=URL.createObjectURL(input.files[0]);
+          next.onload=()=>{shot.querySelector('img')?.remove();next.alt=img.alt;shot.append(next);hint.hidden=true;URL.revokeObjectURL(url)};
+          next.onerror=()=>{hint.hidden=false;shot.querySelector('img')?.remove();hint.textContent='Try JPG or PNG';URL.revokeObjectURL(url)};
+          next.src=url;
+        };
+      }else{
+        img.onload=()=>{shot.append(img);if(++loaded===2){card.hidden=false;proof.hidden=false}};
+        img.src=k?after:before;
+      }
+    });
+  });
+  if(preview) {
+    proof.hidden=false;
+    if(location.hash==='#transformations') requestAnimationFrame(()=>proof.scrollIntoView());
   }
 })();
 </script>
