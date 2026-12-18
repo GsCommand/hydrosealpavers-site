@@ -18,6 +18,28 @@
     window.gtag('config', id);
   }
 
+
+// Remove ChatGPT's visible referral parameter only after the analytics queue
+// has been processed. Preserve the original landing URL for attribution.
+(function cleanChatGPTReferral(){
+  try {
+    var landing = new URL(location.href);
+    if (!landing.searchParams.getAll('utm_source').some(function(v){return v.toLowerCase()==='chatgpt.com';})) return;
+    var original = landing.href;
+    window.gtag('set', {page_location: original});
+    window.gtag('get', 'G-SXWZ2Z96S9', 'client_id', function(clientId){
+      if (!clientId || location.href !== original) return;
+      var clean = new URL(original);
+      var pairs = clean.search.slice(1).split('&').filter(function(pair){
+        var p = new URLSearchParams(pair);
+        return !p.getAll('utm_source').some(function(v){return v.toLowerCase()==='chatgpt.com';});
+      });
+      clean.search = pairs.join('&');
+      history.replaceState(history.state, '', clean.pathname+clean.search+clean.hash);
+    });
+  } catch(e) { /* Keep the original URL if analytics or history is unavailable. */ }
+})();
+
   // Capture clicks on injected navigation and mobile buttons without delaying navigation.
   // Jobber owns generate_lead on successful submission inside its cross-origin iframe.
   document.addEventListener('click', function (event) {
