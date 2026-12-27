@@ -84,7 +84,7 @@ main .faq-item li a:focus-visible {
   text-decoration: none;
 }
 
-/* Shared badge/hero art treatment (warranty + care program) */
+/* Shared badge/hero art treatment (warranty + maintenance plan) */
 .badge-hero-wrap{
   display:flex;
   align-items:center;
