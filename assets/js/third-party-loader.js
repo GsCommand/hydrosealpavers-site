@@ -105,7 +105,6 @@
 
   function styleHiringTemplateCtas() {
     const templatePages = new Map([
-      ['/learning-center/sealing/is-paver-sealing-worth-it-in-florida', 'Need an Honest Paver Assessment?'],
       ['/learning-center/sealing/what-should-professional-paver-sealing-include', 'Compare a Clear Project Scope'],
       ['/learning-center/local/best-time-of-year-to-seal-pavers-in-florida', 'Need a Safe Sealing Window?']
     ]);
