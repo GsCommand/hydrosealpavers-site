@@ -89,13 +89,18 @@
   .menu.open .paver-sealing-menu{grid-template-columns:1fr}
 }
 
-/* Mobile hero: keep the photograph and page H1 only. */
+/* Match the driveway hero on phones only. */
 @media (max-width:650px){
-  .hero .glass > :not(h1),
-  .hero .proof-stack{display:none!important}
-  .hero .hero-grid{display:block;padding-top:120px;padding-bottom:56px}
-  .hero .glass{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  .hero h1.seo-h1{display:block;max-width:100%;margin:0;padding:0;border:0;border-radius:0;color:#fff;font:42px/.98 Impact,'Arial Black',sans-serif;letter-spacing:.2px;text-align:center;text-shadow:0 3px 18px rgba(0,0,0,.75)}
+  .hero .glass > .hero-display-heading,.hero .glass > p,.hero .proof-stack{display:none}
+  .hero .hero-grid{display:block;width:calc(100% - 24px);padding:112px 0 48px}
+  .hero .glass{padding:24px 18px;border:1px solid rgba(255,255,255,.13);border-radius:26px;background:rgba(5,32,51,.20);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);text-align:left}
+  .hero .hero-bg{filter:brightness(.82)}
+  .hero .glass:before{content:"HydroSeal • Northeast Florida";display:block;margin-bottom:17px;font:900 12px/1.5 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#bceeff}
+  .hero h1.seo-h1{display:block;max-width:100%;margin:0 0 15px;padding:0;border:0;border-radius:0;color:white;font-size:min(42px,11.5vw)!important;line-height:.98!important;letter-spacing:-1.8px!important;text-transform:none;text-align:left;overflow-wrap:break-word}
+  .hero h1.seo-h1:before{display:none}
+  .hero .glass h2{margin:0;font-size:20px!important;line-height:1.15!important;color:#bceeff;text-transform:none}
+  .hero .actions{margin-top:26px;gap:12px}
+  .hero .actions .btn{max-width:100%;padding:15px 22px;letter-spacing:.7px;text-align:center}
 }
 
 .service-areas-menu{
