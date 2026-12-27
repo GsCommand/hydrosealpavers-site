@@ -1,0 +1,30 @@
+/* Shared project comparison. The layout follows the width of the article or service page. */
+main section.hsp-example {
+  box-sizing:border-box; display:block; clear:both;
+  width:calc(100% - 24px); max-width:1060px; margin:clamp(24px,4vw,48px) auto;
+  padding:0; text-align:left; color:#102f49; background:white; border:1px solid #d4e3eb;
+  border-radius:18px; overflow:hidden; box-shadow:0 8px 28px #072f4e0d;
+}
+.hsp-example * { box-sizing:border-box; min-width:0 }
+.hsp-example .hsp-layout { display:flex; flex-wrap:wrap; align-items:stretch }
+.hsp-example a.hsp-photos {
+  flex:1.18 1 395px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; align-self:stretch;
+  background:white; padding:0; margin:0; text-decoration:none; border:0; border-radius:0;
+}
+.hsp-example .hsp-photos .hsp-frame { position:relative; display:block; min-height:clamp(180px,48vw,345px); overflow:hidden; background:#e8f0f4 }
+main .hsp-example .hsp-frame img { position:absolute; inset:0; display:block; height:100%; width:100%; max-height:none; object-fit:cover; object-position:50% 59%; border:0; border-radius:0; margin:0; box-shadow:none }
+.hsp-example .hsp-frame>span {
+  position:absolute; bottom:12px; left:10px; padding:6px 10px; border-radius:6px;
+  background:#092d49; color:#fff; font:700 12px/1.2 Arial,sans-serif; letter-spacing:.04em
+}
+.hsp-example .hsp-frame:last-child>span { background:#09644c }
+.hsp-example .hsp-description { flex:1 1 355px; padding:clamp(18px,3vw,30px); align-self:center; overflow-wrap:anywhere }
+.hsp-example .hsp-place { display:block; text-transform:uppercase; font:800 11.5px/1.5 Arial,sans-serif; letter-spacing:.1em; color:#146288 }
+main section.hsp-example .hsp-description h2 { text-align:left; font:800 clamp(22px,2.5vw,30px)/1.12 Arial,sans-serif; letter-spacing:-.02em; text-transform:none; margin:8px 0 12px; color:#0b3153; padding:0 }
+main section.hsp-example .hsp-description p { font:400 16px/1.52 Arial,sans-serif; margin:0 0 16px; color:#314f62; text-align:left }
+main section.hsp-example .hsp-description a.hsp-project { display:inline-flex; align-items:center; gap:12px; padding:12px 18px; border-radius:9px; background:#0b3454; color:#fff; text-decoration:none; font:700 15px/1.4 Arial,sans-serif }
+main section.hsp-example .hsp-description a.hsp-project:hover { background:#075d80 }
+.hsp-example .hsp-links,.hsp-guide-links { display:flex; flex-wrap:wrap; gap:4px 16px; margin:14px 0 0; border-top:1px solid #d9e6ed; padding:10px 0 0 }
+main .hsp-example .hsp-links a,main .hsp-guide-links a { color:#075e85; text-decoration:underline; text-underline-offset:3px; font:700 14px/1.45 Arial,sans-serif; padding:6px 0 }
+.hsp-example a:focus-visible { outline:3px solid #0089c0; outline-offset:2px }
+.hsp-example a.hsp-photos:focus-visible { outline-offset:-4px; z-index:1 }
