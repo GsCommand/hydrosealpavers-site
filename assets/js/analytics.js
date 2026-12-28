@@ -40,6 +40,9 @@
   }
 
   function prioritizeMobileImages() {
+    // The homepage now has explicit native image priorities and responsive sources.
+    // Avoid repeatedly scanning its gallery during widget DOM mutations.
+    if (normalizedPath() === '') return;
     if (!window.matchMedia('(max-width:650px)').matches) return;
 
     if (!window.__hsMobileImagePriorityObserver && 'IntersectionObserver' in window) {
