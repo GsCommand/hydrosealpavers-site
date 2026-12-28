@@ -200,3 +200,81 @@
 <div><div class="footer-title">Contact</div><div class="footer-meta"><div><strong>Phone:</strong> <a href="tel:+19045375000" class="footer-phone">904.537.5000</a></div><div class="footer-hours"><strong>Hours:</strong><span>Mon–Fri 8–5</span><span>Sat 9–1</span></div><div><strong>Email:</strong> <a href="mailto:info@hydrosealpavers.com">info@hydrosealpavers.com</a></div></div></div>
 </div><div class="footer-bottom"><div>© <span id="y"></span> HydroSeal. All rights reserved.</div><a href="/sitemap" class="footer-sitemap-link">Sitemap</a></div></div></footer><div class="mobile-contactbar" aria-label="HydroSeal mobile contact options"><a class="mobile-callbar-btn" href="tel:+19045375000" aria-label="Call HydroSeal">📞 Call</a><a class="mobile-callbar-btn" href="sms:+19045375000" aria-label="Text HydroSeal">💬 Text</a></div>
 <script src="/assets/js/driveway-floating-quote.js?v=5"></script>
+
+<style id="hs-mobile-contact-separation">
+  @media (max-width:767px) {
+    body.hs-mobile-contact-docked { padding-bottom:0!important; }
+    body.hs-mobile-contact-docked .site-footer { padding-bottom:24px!important; }
+    .hs-mobile-contact-spacer { display:block; flex:0 0 auto; width:100%; height:calc(68px + env(safe-area-inset-bottom)); }
+    body.hs-mobile-contact-docked > .mobile-contactbar[data-hs-docked-contact="true"] {
+      position:fixed!important; left:0!important; right:0!important; bottom:var(--hs-contact-footer-offset,0px)!important;
+      display:grid!important; grid-template-columns:1fr 1fr!important; gap:10px!important;
+      padding:9px 12px calc(9px + env(safe-area-inset-bottom))!important;
+      background:#e8f5fc!important; border-top:2px solid #50bce8!important; border-bottom:1px solid #c4e4f1!important;
+      box-shadow:0 -5px 18px rgba(11,45,74,.16)!important; z-index:99999!important;
+      box-sizing:border-box!important; margin:0!important;
+    }
+    body.hs-mobile-contact-docked > .mobile-contactbar[data-hs-docked-contact="true"] .mobile-callbar-btn {
+      display:flex!important; align-items:center!important; justify-content:center!important;
+      min-height:46px!important; padding:12px 10px!important; border:0!important; border-radius:12px!important;
+      background:#0f6ea8!important; color:#fff!important; font:900 15px/1.2 Arial,Helvetica,sans-serif!important;
+      box-shadow:0 3px 9px rgba(15,110,168,.20)!important; text-decoration:none!important;
+    }
+    body.hs-mobile-contact-docked > .mobile-contactbar[data-hs-docked-contact="true"] .mobile-callbar-btn + .mobile-callbar-btn {
+      background:#146cbf!important;
+    }
+    html.nav-lock body.hs-mobile-contact-docked > .mobile-contactbar[data-hs-docked-contact="true"],
+    body.nav-lock.hs-mobile-contact-docked > .mobile-contactbar[data-hs-docked-contact="true"] {
+      opacity:0!important; pointer-events:none!important;
+    }
+  }
+  @media (min-width:768px) {
+    .hs-mobile-contact-spacer, body > .mobile-contactbar[data-hs-docked-contact="true"] { display:none!important; }
+  }
+</style>
+<script>
+(function(){
+  if(window.__hsMobileContactDocking) return;
+  window.__hsMobileContactDocking=true;
+  var scheduled=false, active=false;
+  function setup(){
+    if(active) return;
+    var footer=document.querySelector('.site-footer');
+    if(!footer) return;
+    var wrapper=footer.closest('body > footer') || footer;
+    var bars=Array.from(document.querySelectorAll('.mobile-contactbar'));
+    var bar=bars.find(function(node){return wrapper.contains(node)}) || bars[0];
+    if(!bar) return;
+    active=true;
+    bar.setAttribute('data-hs-docked-contact','true');
+    bars.forEach(function(node){if(node!==bar) node.remove()});
+    document.body.appendChild(bar);
+    var spacer=document.createElement('div');
+    spacer.className='hs-mobile-contact-spacer';
+    spacer.setAttribute('aria-hidden','true');
+    wrapper.parentNode.insertBefore(spacer,wrapper);
+    document.body.classList.add('hs-mobile-contact-docked');
+    var mobile=window.matchMedia('(max-width:767px)');
+    function update(){
+      scheduled=false;
+      if(!mobile.matches){bar.style.removeProperty('--hs-contact-footer-offset');spacer.style.height='';bar.removeAttribute('inert');return;}
+      var height=bar.getBoundingClientRect().height;
+      if(height>0 && spacer.style.height!==height+'px') spacer.style.height=height+'px';
+      var viewport=window.innerHeight;
+      var footerTop=footer.getBoundingClientRect().top;
+      var offset=Math.max(0,viewport-footerTop);
+      bar.style.setProperty('--hs-contact-footer-offset',offset+'px');
+      if(footerTop<=0) bar.setAttribute('inert',''); else bar.removeAttribute('inert');
+    }
+    function schedule(){if(!scheduled){scheduled=true;window.requestAnimationFrame(update)}}
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update,{passive:true});
+    window.addEventListener('load',schedule,{once:true});
+    if(window.ResizeObserver){var resizeObserver=new ResizeObserver(schedule);resizeObserver.observe(document.body);resizeObserver.observe(bar);}
+    update();
+  }
+  document.addEventListener('includes:ready',setup);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
+  window.requestAnimationFrame(setup);
+})();
+</script>
