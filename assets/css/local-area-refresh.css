@@ -49,3 +49,19 @@
  .hs-area-middle .hs-area-services .pv-service-copy,.hs-area-middle .hs-area-services .jax-service-copy{padding:13px}
  .hs-area-middle .hs-area-services .rg-services>a>img,.hs-area-middle .hs-area-services .loc-jax-services>a>img{min-height:126px}
 }
+
+/* Contrast and initial-layout QA: scoped to these seven service-area pages. */
+.hs-area-header-slot[data-include="/partials/header.html"]{min-height:0;height:0}
+.hs-area-middle .jax-home-hero .actions .btn-green{background:#09679b;color:#fff;box-shadow:0 12px 28px rgba(9,103,155,.28)}
+.hs-area-middle .jax-home-hero .proof-card h2.hs-proof-heading{color:#0b1220;text-transform:none}
+.hs-area-middle .loc-jax-process .n{color:#09679b}
+.hs-area-middle.hs-area-wgv > section:not(.jax-home-hero):not(.jax-pricing) h2{color:#0b2d4a}
+.hs-area-middle.hs-area-wgv .related-links-section a{color:#09679b}
+@media(max-width:650px){
+ .hs-area-middle .jax-home-hero .actions a{min-height:44px}
+ .hs-area-middle .jax-trust-item{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+ .hs-area-middle .hs-area-services .rg-services>a,.hs-area-middle .hs-area-services .loc-jax-services>a{grid-template-columns:1fr}
+ .hs-area-middle .hs-area-services .rg-services>a>img,.hs-area-middle .hs-area-services .loc-jax-services>a>img{height:140px;min-height:0}
+}
